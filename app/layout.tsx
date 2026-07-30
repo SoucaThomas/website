@@ -2,12 +2,13 @@ import type React from 'react';
 import type { Metadata } from 'next';
 import './globals.css';
 import { PostHogProvider } from '@/components/PostHogProvider';
+import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://souca.dev'),
   title: {
-    default: 'Souca Thomas — Full-Stack Developer & Co-Founder',
-    template: '%s — Souca Thomas',
+    default: 'Souca Thomas, Full-Stack Developer & Co-Founder',
+    template: '%s · Souca Thomas',
   },
   description:
     'Souca Thomas is a full-stack developer and co-founder of TSC based in Romania, building marketplace products, consumer apps, and embedded systems with React, React Native, TypeScript, and C++.',
@@ -19,6 +20,8 @@ export const metadata: Metadata = {
     'Co-Founder',
     'TSC',
     'Krumb',
+    'Kleer',
+    'Bidhive',
     'React Developer',
     'React Native Developer',
     'TypeScript Developer',
@@ -52,7 +55,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://souca.dev',
-    title: 'Souca Thomas — Full-Stack Developer & Co-Founder',
+    title: 'Souca Thomas, Full-Stack Developer & Co-Founder',
     description:
       'Souca Thomas is a full-stack developer and co-founder of TSC, building marketplace products, consumer apps, and embedded systems.',
     siteName: 'Souca Thomas',
@@ -61,13 +64,13 @@ export const metadata: Metadata = {
         url: '/memoji.png',
         width: 1200,
         height: 630,
-        alt: 'Souca Thomas — Full-Stack Developer & Co-Founder',
+        alt: 'Souca Thomas, Full-Stack Developer & Co-Founder',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Souca Thomas — Full-Stack Developer & Co-Founder',
+    title: 'Souca Thomas, Full-Stack Developer & Co-Founder',
     description:
       'Full-stack developer and co-founder of TSC, building marketplace products, consumer apps, and embedded systems.',
     images: ['/memoji.png'],
@@ -85,7 +88,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="icon" href="/memoji.png" />
         <link rel="apple-touch-icon" href="/memoji.png" />
-        <meta name="theme-color" content="#faf9f7" />
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f7" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#26231f" />
+        {/* Arm reveal animations before paint, but only when JS runs and motion
+            is allowed. No-JS / reduced-motion / headless renders stay fully visible. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('reveal-ready')}}catch(e){}",
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -152,7 +164,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <PostHogProvider>{children}</PostHogProvider>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+          <PostHogProvider>{children}</PostHogProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

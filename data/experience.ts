@@ -6,9 +6,9 @@ const experienceData: Experience[] = [
     company: 'TSC',
     period: '2025 – Present',
     description:
-      'Co-founded a technology company building marketplace products and consumer apps. Leading all technical decisions, architecture, and development across multiple products including Krumb, a handyman marketplace, and upcoming puzzle games.',
+      'Co-founded a technology company building marketplace products and consumer apps. Leading all technical decisions, architecture, and development across multiple products including Krumb, Kleer, Bidhive, and upcoming puzzle games.',
     responsibilities: [
-      'Architecting and building the TSC Marketplace — a two-sided platform connecting handymen with customers through a gig-based bidding system',
+      'Architecting and building Bidhive, a two-sided marketplace that connects handymen with customers through a gig-based bidding system',
       'Leading development of Krumb, an AI-powered recipe app currently in beta testing with 200+ early sign-ups',
       'Designing the technical roadmap for upcoming puzzle game products',
       'Making all technology choices: TanStack Start, NestJS, Swift, Flutter, PostgreSQL',
